@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111311">
+    <meta name="description" content="A helpful chat assistant with live gold spot prices and private, local image previews.">
+    <title>Orbit — your helpful assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Sidebar">
+        <a class="brand" href="#" aria-label="Orbit home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>orbit</span>
+        </a>
+        <button class="new-chat" id="new-chat" type="button">
+          <span aria-hidden="true">＋</span> New chat
+          <span class="shortcut">⌘ K</span>
+        </button>
+        <p class="side-label">YOUR SPACE</p>
+        <nav class="side-nav" aria-label="Chat history">
+          <button class="nav-item active" type="button"><span aria-hidden="true">◌</span> New conversation</button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <div><strong>A little more helpful.</strong><p>Live gold prices, right when you need them.</p></div>
+        </div>
+        <button class="profile-button" type="button" aria-label="Guest profile">
+          <span class="avatar">G</span><span class="profile-copy"><strong>Guest</strong><small>Personal space</small></span><span class="profile-dots">···</span>
+        </button>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="mobile-brand" id="mobile-new-chat" type="button" aria-label="Start a new chat">✳ <span>orbit</span></button>
+          <div class="model-pill"><span class="status-dot"></span> Orbit assistant <span class="chevron">⌄</span></div>
+          <button class="share-button" id="share-button" type="button"><span aria-hidden="true">↗</span> Share</button>
+        </header>
+
+        <section class="conversation" id="conversation" aria-live="polite" aria-label="Conversation">
+          <div class="welcome" id="welcome">
+            <div class="welcome-orbit" aria-hidden="true"><span>✳</span></div>
+            <p class="eyebrow">A FRESH PERSPECTIVE</p>
+            <h1>Hey, I’m Orbit<span>.</span></h1>
+            <p class="welcome-subtitle">I’m glad you’re here. What would you like to talk about?</p>
+            <div class="suggestions" id="suggestions">
+              <button class="suggestion" type="button" data-prompt="What is the current gold price?"><span class="suggestion-icon gold" aria-hidden="true">◈</span><span><strong>Gold, right now</strong><small>Get the latest spot price</small></span><span class="suggestion-arrow">↗</span></button>
+              <button class="suggestion" type="button" data-prompt="How do you calculate the gold price per gram?"><span class="suggestion-icon calc" aria-hidden="true">⌗</span><span><strong>Make it make sense</strong><small>Gold price per gram</small></span><span class="suggestion-arrow">↗</span></button>
+              <button class="suggestion" type="button" data-prompt="Can you get me a picture from Instagram?"><span class="suggestion-icon image" aria-hidden="true">▧</span><span><strong>Find a picture</strong><small>Ask about an image</small></span><span class="suggestion-arrow">↗</span></button>
+              <button class="suggestion" type="button" data-prompt="What can you help me with?"><span class="suggestion-icon spark" aria-hidden="true">✳</span><span><strong>Explore the possibilities</strong><small>See what I can do</small></span><span class="suggestion-arrow">↗</span></button>
+            </div>
+          </div>
+          <div class="messages" id="messages"></div>
+        </section>
+
+        <div class="composer-area">
+          <form class="composer" id="chat-form">
+            <label class="sr-only" for="chat-input">Message Orbit</label>
+            <textarea id="chat-input" rows="1" placeholder="Ask anything..." autocomplete="off"></textarea>
+            <div class="composer-tools">
+              <div class="tool-group">
+                <button class="tool-button attach-button" id="attach-button" type="button" aria-label="Attach an image" title="Attach an image">＋</button>
+                <input id="image-input" type="file" accept="image/*" hidden>
+                <span class="tool-divider"></span>
+                <label class="currency-picker" for="currency-select"><span class="sr-only">Gold price currency</span>
+                  <select id="currency-select" aria-label="Gold price currency">
+                    <option value="USD">USD $</option>
+                    <option value="INR">INR ₹</option>
+                    <option value="EUR">EUR €</option>
+                    <option value="GBP">GBP £</option>
+                  </select>
+                </label>
+              </div>
+              <button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled><span aria-hidden="true">↑</span></button>
+            </div>
+          </form>
+          <p class="disclaimer">Orbit can make mistakes. Check important information independently.</p>
+        </div>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
